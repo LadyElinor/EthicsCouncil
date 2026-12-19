@@ -105,3 +105,9 @@ Natural extensions:
 ## License
 
 MIT
+
+## Reconstructing consequential decisions
+
+[Review standard and worked example](DECISION_REVIEW.md) · [Offline evidence check](decision_review.py)
+
+Run this before synthesizing the ethical lenses. Record the strongest minority position even when the majority has authority to proceed. A decision can be valid while serious losses remain.
