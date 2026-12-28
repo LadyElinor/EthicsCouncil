@@ -2342,3 +2342,21 @@ def run_council(decision: str) -> CouncilRecord:
         risk=asdict(risk),
         parse_humility=parse_humility,
     )
+
+
+def governance_findings(record: CouncilRecord) -> dict:
+    """Advisory projection. Keep minority concerns attached to their speakers."""
+    s = record.synthesis
+    required = s["minority_report_required"]
+    reports = list(s.get("minority_reports", []))
+    if required:
+        reports.append("Minority report required by council synthesis")
+        reports.extend(f"{r['agent']}: {concern}" for r in record.round1
+                       if r.get("active", True) for concern in r.get("concerns", []))
+    return {
+        "schema": "council-projection/v1",
+        "suspended": bool(s["suspension_protocol_triggered"]),
+        "contested": bool(required or s["unresolved_ethical_tension"] or reports),
+        "minority_reports": reports,
+        "irreversibility_score": record.risk["irreversibility_risk"],
+    }
